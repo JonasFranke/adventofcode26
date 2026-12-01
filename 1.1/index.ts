@@ -1,7 +1,8 @@
+const inputMap = new Map<number, number>();
+
 async function getInput() {
   const inputFile = Bun.file("input.txt");
   const inputText = (await inputFile.text()).split("\n");
-  const inputMap = new Map<number, number>();
 
   for (const id of inputText) {
     const n = Number(id);
@@ -15,9 +16,25 @@ async function getInput() {
   return inputMap;
 }
 
-function multiplyMostAppearences(map: typeof getInput) {
-  return 4;
+function multiplyMostAppearences(map: typeof inputMap) {
+  let f = -1;
+  let s = -1; 
+  let t = -1;
+  const sorted = new Map([...map].sort(([,a], [,b]) => b-a));
+  for (let [key, value] of sorted.entries()) {
+    if (f === -1) {
+      f = key;
+    } else if (s === -1) {
+      s = key;
+    } else if (t === -1) {
+      t = key;
+    } else {
+      break;
+    }
+  }
+
+  return f * s * t;
 }
 
 const input = await getInput();
-console.log(input);
+console.log(multiplyMostAppearences(input));
